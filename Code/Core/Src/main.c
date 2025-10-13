@@ -97,8 +97,10 @@ int main(void)
   setTimer(10);
   HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, SET);
   int isButton1Pressed (){
-	  static GPIO_PinState pre = GPIO_PIN_SET;
-	  GPIO_PinState cur = HAL_GPIO_ReadPin(Button1_GPIO_Port, Button1_Pin);
+	  static GPIO_PinState pre;
+	  GPIO_PinState cur;
+	  pre = cur;
+	  cur = HAL_GPIO_ReadPin(Button1_GPIO_Port, Button1_Pin);
 	  if (pre == cur && cur == GPIO_PIN_RESET) {
 		  pre = cur;
 		  return 1;
