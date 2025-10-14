@@ -23,6 +23,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "software_timer.h"
+#include "input_reading.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -96,49 +97,11 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   setTimer(10);
   HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, SET);
-  int isButton1Pressed (){
-	  static GPIO_PinState pre;
-	  GPIO_PinState cur;
-	  pre = cur;
-	  cur = HAL_GPIO_ReadPin(Button1_GPIO_Port, Button1_Pin);
-	  if (pre == cur && cur == GPIO_PIN_RESET) {
-		  pre = cur;
-		  return 1;
-	  }
-	  pre = cur;
-	  return 0;
-  }
-  int count = 0;
-  int hold = 0;
   while (1)
   {
     /* USER CODE END WHILE */
 	  if(TimerFlag == 1){
 		  setTimer(10);
-		  if(isButton1Pressed()) {
-			  if(hold <= 0) {
-				  count++;
-				  if(count <= 2) {
-					  continue;
-				  } else if (count > 2 && count <= 3){
-					  HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
-				  }
-				  if (count >= 100){
-					  hold++;
-					  HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
-				  }
-			  } else {
-				  if(hold >= 50) {
-					  hold = 1;
-					  HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
-				  } else {
-					  hold++;
-				  }
-			  }
-		  } else {
-			  count = 0;
-			  hold = 0;
-		  }
 	  }
     /* USER CODE BEGIN 3 */
   }
@@ -259,6 +222,9 @@ static void MX_GPIO_Init(void)
 /* USER CODE BEGIN 4 */
 void HAL_TIM_PeriodElapsedCallback ( TIM_HandleTypeDef * htim ) {
 	TimerRun();
+	if(htim -> Instance == TIM2 ){
+		button_reading ();
+	}
 }
 /* USER CODE END 4 */
 
