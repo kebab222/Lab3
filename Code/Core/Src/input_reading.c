@@ -9,7 +9,7 @@
 #include "main.h"
 
 // we aim to work with more than one buttons
-#define N0_OF_BUTTONS 1
+#define N0_OF_BUTTONS 3
 
 // timer interrupt duration is 10ms, so to pass 1 second,
 // we need to jump to the interrupt service routine 100 times
@@ -32,10 +32,12 @@ static uint8_t flagForButtonPress1s[N0_OF_BUTTONS];
 // after the button is pressed more than 1 second
 static uint16_t counterForButtonPress1s[N0_OF_BUTTONS];
 
+uint16_t ButtonPinBuffer[N0_OF_BUTTONS] = {BUTTON_1_Pin, BUTTON_2_Pin, BUTTON_3_Pin};
+
 void button_reading(void) {
-    for (char i = 0; i < N0_OF_BUTTONS; i++) {
+    for (int i = 0; i < N0_OF_BUTTONS; i++) {
         debounceButtonBuffer2[i] = debounceButtonBuffer1[i];
-        debounceButtonBuffer1[i] = HAL_GPIO_ReadPin(BUTTON_1_GPIO_Port, BUTTON_1_Pin);
+        debounceButtonBuffer1[i] = HAL_GPIO_ReadPin(GPIOC, ButtonPinBuffer[i]);
 
         if (debounceButtonBuffer1[i] == debounceButtonBuffer2[i])
             buttonBuffer[i] = debounceButtonBuffer1[i];
@@ -43,12 +45,18 @@ void button_reading(void) {
         if (buttonBuffer[i] == BUTTON_IS_PRESSED) {
             // if a button is pressed, we start counting
             if (counterForButtonPress1s[i] < DURATION_FOR_AUTO_INCREASING) {
+            	if (counterForButtonPress1s[i] == 1) {
+            		HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
+            	}
                 counterForButtonPress1s[i]++;
             } else {
                 // the flag is turned on when 1 second has passed
                 // since the button is pressed
                 flagForButtonPress1s[i] = 1;
                 // todo: perform auto-increase or repeat action here
+                if(counterForButtonPress1s[i] >= DURATION_FOR_AUTO_INCREASING) {
+                	counterForButtonPress1s[i] = 0;
+                }
             }
         } else {
             counterForButtonPress1s[i] = 0;
