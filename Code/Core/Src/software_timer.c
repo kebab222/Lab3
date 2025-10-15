@@ -15,6 +15,8 @@ void setTimer(int duration) {
 	TimerFlag = 0;
 }
 
+
+
 void TimerRun() {
 	if (Timer_counter > 0) {
 		Timer_counter--;

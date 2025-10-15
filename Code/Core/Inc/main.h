@@ -66,6 +66,12 @@ void Error_Handler(void);
 #define BUTTON_3_GPIO_Port GPIOC
 #define LED_Pin GPIO_PIN_3
 #define LED_GPIO_Port GPIOA
+#define b1_led_Pin GPIO_PIN_4
+#define b1_led_GPIO_Port GPIOA
+#define b2_led_Pin GPIO_PIN_5
+#define b2_led_GPIO_Port GPIOA
+#define b3_led_Pin GPIO_PIN_6
+#define b3_led_GPIO_Port GPIOA
 /* USER CODE BEGIN Private defines */
 
 /* USER CODE END Private defines */

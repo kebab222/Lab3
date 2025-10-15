@@ -9,9 +9,7 @@
 #define INC_SOFTWARE_TIMER_H_
 
 extern int TimerFlag;
-
 void setTimer(int duration);
 void TimerRun();
-
 
 #endif /* INC_SOFTWARE_TIMER_H_ */

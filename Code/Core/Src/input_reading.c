@@ -45,18 +45,13 @@ void button_reading(void) {
         if (buttonBuffer[i] == BUTTON_IS_PRESSED) {
             // if a button is pressed, we start counting
             if (counterForButtonPress1s[i] < DURATION_FOR_AUTO_INCREASING) {
-            	if (counterForButtonPress1s[i] == 1) {
-            		HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
-            	}
                 counterForButtonPress1s[i]++;
             } else {
                 // the flag is turned on when 1 second has passed
                 // since the button is pressed
                 flagForButtonPress1s[i] = 1;
                 // todo: perform auto-increase or repeat action here
-                if(counterForButtonPress1s[i] >= DURATION_FOR_AUTO_INCREASING) {
-                	counterForButtonPress1s[i] = 0;
-                }
+
             }
         } else {
             counterForButtonPress1s[i] = 0;

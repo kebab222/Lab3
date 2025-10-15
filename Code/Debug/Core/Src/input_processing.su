@@ -1,0 +1,2 @@
+input_processing.c:16:6:Mode	16	static
+input_processing.c:36:6:fsm_for_input_processing	8	static
