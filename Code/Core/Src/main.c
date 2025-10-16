@@ -101,8 +101,8 @@ int main(void)
   {
     /* USER CODE END WHILE */
 	  if(TimerFlag == 1) {
-		  setTimer(10);
-		  fsm_for_input_processing();
+	 		  setTimer(10);
+	 		  fsm_for_input_processing();
 	  }
     /* USER CODE BEGIN 3 */
   }
