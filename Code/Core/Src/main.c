@@ -103,6 +103,9 @@ int main(void)
 	  if(TimerFlag == 1) {
 	 		  setTimer(10);
 	 		  fsm_for_input_processing();
+				HAL_GPIO_WritePin(AA2_GPIO_Port, AA2_Pin, GPIO_PIN_SET);
+				HAL_GPIO_WritePin(BB2_GPIO_Port, BB2_Pin, GPIO_PIN_SET);
+				HAL_GPIO_WritePin(CC2_GPIO_Port, CC2_Pin, GPIO_PIN_SET);
 	  }
     /* USER CODE BEGIN 3 */
   }
@@ -206,14 +209,14 @@ static void MX_GPIO_Init(void)
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOA, GREEN_LED_1_Pin|YELLOW_LED_1_Pin|GREEN_LED_2_Pin|YELLOW_LED_2_Pin
                           |A1_Pin|B1_Pin|C1_Pin|D1_Pin
-                          |E1_Pin|F1_Pin|G1_Pin|a1_Pin
-                          |b1_Pin|c1_Pin|d1_Pin|e1_Pin, GPIO_PIN_RESET);
+                          |E1_Pin|F1_Pin|G1_Pin|AA1_Pin
+                          |BB1_Pin|CC1_Pin|DD1_Pin|EE1_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, f1_Pin|g1_Pin|A2_Pin|b2_Pin
-                          |c2_Pin|d2_Pin|e2_Pin|f2_Pin
-                          |g2_Pin|B2_Pin|C2_Pin|D2_Pin
-                          |E2_Pin|F2_Pin|G2_Pin|a2_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, FF1_Pin|GG1_Pin|A2_Pin|BB2_Pin
+                          |CC2_Pin|DD2_Pin|EE2_Pin|FF2_Pin
+                          |GG2_Pin|B2_Pin|C2_Pin|D2_Pin
+                          |E2_Pin|F2_Pin|G2_Pin|AA2_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pins : BUTTON_1_Pin BUTTON_2_Pin BUTTON_3_Pin */
   GPIO_InitStruct.Pin = BUTTON_1_Pin|BUTTON_2_Pin|BUTTON_3_Pin;
@@ -223,25 +226,25 @@ static void MX_GPIO_Init(void)
 
   /*Configure GPIO pins : GREEN_LED_1_Pin YELLOW_LED_1_Pin GREEN_LED_2_Pin YELLOW_LED_2_Pin
                            A1_Pin B1_Pin C1_Pin D1_Pin
-                           E1_Pin F1_Pin G1_Pin a1_Pin
-                           b1_Pin c1_Pin d1_Pin e1_Pin */
+                           E1_Pin F1_Pin G1_Pin AA1_Pin
+                           BB1_Pin CC1_Pin DD1_Pin EE1_Pin */
   GPIO_InitStruct.Pin = GREEN_LED_1_Pin|YELLOW_LED_1_Pin|GREEN_LED_2_Pin|YELLOW_LED_2_Pin
                           |A1_Pin|B1_Pin|C1_Pin|D1_Pin
-                          |E1_Pin|F1_Pin|G1_Pin|a1_Pin
-                          |b1_Pin|c1_Pin|d1_Pin|e1_Pin;
+                          |E1_Pin|F1_Pin|G1_Pin|AA1_Pin
+                          |BB1_Pin|CC1_Pin|DD1_Pin|EE1_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : f1_Pin g1_Pin A2_Pin b2_Pin
-                           c2_Pin d2_Pin e2_Pin f2_Pin
-                           g2_Pin B2_Pin C2_Pin D2_Pin
-                           E2_Pin F2_Pin G2_Pin a2_Pin */
-  GPIO_InitStruct.Pin = f1_Pin|g1_Pin|A2_Pin|b2_Pin
-                          |c2_Pin|d2_Pin|e2_Pin|f2_Pin
-                          |g2_Pin|B2_Pin|C2_Pin|D2_Pin
-                          |E2_Pin|F2_Pin|G2_Pin|a2_Pin;
+  /*Configure GPIO pins : FF1_Pin GG1_Pin A2_Pin BB2_Pin
+                           CC2_Pin DD2_Pin EE2_Pin FF2_Pin
+                           GG2_Pin B2_Pin C2_Pin D2_Pin
+                           E2_Pin F2_Pin G2_Pin AA2_Pin */
+  GPIO_InitStruct.Pin = FF1_Pin|GG1_Pin|A2_Pin|BB2_Pin
+                          |CC2_Pin|DD2_Pin|EE2_Pin|FF2_Pin
+                          |GG2_Pin|B2_Pin|C2_Pin|D2_Pin
+                          |E2_Pin|F2_Pin|G2_Pin|AA2_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
