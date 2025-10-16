@@ -26,15 +26,15 @@ static int greenFlag2 = 0;
 static int redFlag2 = 1;
 //Time
 static int yellowTime = 200;
-static int greenTime = 300;
-static int redTime = 500;
+static int greenTime = 1000;
+static int redTime = 1200;
 //Counter
 static int yellowcounter1 = 200;
-static int greencounter1 = 300;
-static int redcounter1 = 500;
+static int greencounter1 = 1000;
+static int redcounter1 = 1200;
 static int yellowcounter2 = 200;
-static int greencounter2 = 300;
-static int redcounter2 = 500;
+static int greencounter2 = 1000;
+static int redcounter2 = 1200;
 
 //7-SEGMENTS LED
 void resetclk1() {
@@ -130,10 +130,10 @@ void display7SEG1(int num) {
 			HAL_GPIO_WritePin(A1_GPIO_Port, A1_Pin, GPIO_PIN_RESET);
 			break;
 
-		case 9:
+		case 6:
 			resetclk1();
 			HAL_GPIO_WritePin(G1_GPIO_Port, G1_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(B1_GPIO_Port, B1_Pin, GPIO_PIN_RESET);
+			HAL_GPIO_WritePin(F1_GPIO_Port, F1_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(C1_GPIO_Port, C1_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(E1_GPIO_Port, E1_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(D1_GPIO_Port, D1_Pin, GPIO_PIN_RESET);
@@ -158,11 +158,11 @@ void display7SEG1(int num) {
 			HAL_GPIO_WritePin(A1_GPIO_Port, A1_Pin, GPIO_PIN_RESET);
 			break;
 
-		case 6:
+		case 9:
 			resetclk1();
 			HAL_GPIO_WritePin(G1_GPIO_Port, G1_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(F1_GPIO_Port, F1_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(E1_GPIO_Port, E1_Pin, GPIO_PIN_RESET);
+			HAL_GPIO_WritePin(C1_GPIO_Port, C1_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(D1_GPIO_Port, D1_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(B1_GPIO_Port, B1_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(A1_GPIO_Port, A1_Pin, GPIO_PIN_RESET);
@@ -219,10 +219,10 @@ void display7SEG2(int num) {
 		case 6:
 			resetclk2();
 			HAL_GPIO_WritePin(GG1_GPIO_Port, GG1_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(FF1_GPIO_Port, FF1_Pin, GPIO_PIN_RESET);
+			HAL_GPIO_WritePin(CC1_GPIO_Port, CC1_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(EE1_GPIO_Port, EE1_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(DD1_GPIO_Port, DD1_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(BB1_GPIO_Port, BB1_Pin, GPIO_PIN_RESET);
+			HAL_GPIO_WritePin(FF1_GPIO_Port, FF1_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(AA1_GPIO_Port, AA1_Pin, GPIO_PIN_RESET);
 			break;
 		case 7:
@@ -246,7 +246,7 @@ void display7SEG2(int num) {
 			HAL_GPIO_WritePin(GG1_GPIO_Port, GG1_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(BB1_GPIO_Port, BB1_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(CC1_GPIO_Port, CC1_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(EE1_GPIO_Port, EE1_Pin, GPIO_PIN_RESET);
+			HAL_GPIO_WritePin(FF1_GPIO_Port, FF1_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(DD1_GPIO_Port, DD1_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(AA1_GPIO_Port, AA1_Pin, GPIO_PIN_RESET);
 			break;
@@ -416,6 +416,7 @@ void display7SEG4(int num) {
 			HAL_GPIO_WritePin(CC2_GPIO_Port, CC2_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(FF2_GPIO_Port, FF2_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(GG2_GPIO_Port, GG2_Pin, GPIO_PIN_RESET);
+			HAL_GPIO_WritePin(DD2_GPIO_Port, DD2_Pin, GPIO_PIN_RESET);
 			break;
 	}
 }
@@ -486,7 +487,41 @@ void updateLEDs() {
 	HAL_GPIO_WritePin(GPIOA, YELLOW_LED_2_Pin, yellowFlag2 ? RESET : SET);
 }
 
-
+void update7SEG() {
+	int value1 = 0; int value2 = 0;
+	if (greenFlag1) {
+		value1 = greencounter1/100;
+		value2 = redcounter2/100;
+		display7SEG1(value1/10);
+		display7SEG2(value1%10);
+		display7SEG3(value2/10);
+		display7SEG4(value2%10);
+	}
+	else if (yellowFlag1) {
+		value1 = yellowcounter1/100;
+		value2 = redcounter2/100;
+		display7SEG1(value1/10);
+		display7SEG2(value1%10);
+		display7SEG3(value2/10);
+		display7SEG4(value2%10);
+	}
+	else if (redFlag1) {
+		value1 = redcounter1/100;
+		display7SEG1(value1/10);
+		display7SEG2(value1%10);
+		if (greenFlag2) {
+			value2 = greencounter2/100;
+			display7SEG3(value2/10);
+			display7SEG4(value2%10);
+		}
+		else if (yellowFlag2) {
+			value2 = yellowcounter2/100;
+			display7SEG3(value2/10);
+			display7SEG4(value2%10);
+		}
+	}
+}
+static int seg7Delay = 100;
 void NormalRun() {
 	checkFlag();
 
@@ -508,8 +543,12 @@ void NormalRun() {
 		}
 	}
 	updateLEDs();
-	display7SEG1(3);
-	display7SEG4(5);
+	if(seg7Delay > 100) {
+		seg7Delay = 0;
+		update7SEG();
+	} else {
+		seg7Delay++;
+	}
 }
 
 
@@ -534,6 +573,7 @@ void Mode(int num) {
 		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_2_Pin, SET);
 		break;
 	default: //Normal
+		NormalRun();
 		NormalRun();
 		break;
 	}
