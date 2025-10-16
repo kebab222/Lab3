@@ -13,5 +13,5 @@ input_processing.c:437:6:resetcounter2	4	static
 input_processing.c:443:6:checkFlag	4	static
 input_processing.c:481:6:updateLEDs	8	static
 input_processing.c:490:6:NormalRun	8	static
-input_processing.c:514:6:Mode	16	static
-input_processing.c:540:6:fsm_for_input_processing	8	static
+input_processing.c:516:6:Mode	16	static
+input_processing.c:542:6:fsm_for_input_processing	8	static

@@ -101,11 +101,9 @@ int main(void)
   {
     /* USER CODE END WHILE */
 	  if(TimerFlag == 1) {
-	 		  setTimer(10);
-	 		  fsm_for_input_processing();
-				HAL_GPIO_WritePin(AA2_GPIO_Port, AA2_Pin, GPIO_PIN_SET);
-				HAL_GPIO_WritePin(BB2_GPIO_Port, BB2_Pin, GPIO_PIN_SET);
-				HAL_GPIO_WritePin(CC2_GPIO_Port, CC2_Pin, GPIO_PIN_SET);
+			setTimer(10);
+			fsm_for_input_processing();
+
 	  }
     /* USER CODE BEGIN 3 */
   }

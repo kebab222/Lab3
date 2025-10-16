@@ -508,6 +508,8 @@ void NormalRun() {
 		}
 	}
 	updateLEDs();
+	display7SEG1(3);
+	display7SEG4(5);
 }
 
 
