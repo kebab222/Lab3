@@ -1,4 +1,7 @@
-input_processing.c:17:6:increasetime	8	static
-input_processing.c:23:6:setTimeNum	8	static
-input_processing.c:30:6:Mode	16	static
-input_processing.c:52:6:fsm_for_input_processing	8	static
+input_processing.c:38:6:increasetime	4	static
+input_processing.c:41:6:setTimeNum	4	static
+input_processing.c:44:6:resetcounter	4	static
+input_processing.c:50:6:checkFlag	4	static
+input_processing.c:72:6:NormalRun	8	static
+input_processing.c:93:6:Mode	16	static
+input_processing.c:121:6:fsm_for_input_processing	8	static

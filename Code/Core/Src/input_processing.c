@@ -7,152 +7,113 @@
 #include "main.h"
 #include "input_reading.h"
 
-void reset() {
-	HAL_GPIO_WritePin(A_GPIO_Port, A_Pin, GPIO_PIN_SET);
-	HAL_GPIO_WritePin(B_GPIO_Port, B_Pin, GPIO_PIN_SET);
-	HAL_GPIO_WritePin(C_GPIO_Port, C_Pin, GPIO_PIN_SET);
-	HAL_GPIO_WritePin(D_GPIO_Port, D_Pin, GPIO_PIN_SET);
-	HAL_GPIO_WritePin(E_GPIO_Port, E_Pin, GPIO_PIN_SET);
-	HAL_GPIO_WritePin(F_GPIO_Port, F_Pin, GPIO_PIN_SET);
-	HAL_GPIO_WritePin(G_GPIO_Port, G_Pin, GPIO_PIN_SET);
-}
-void display7SEG(int num) {
-	switch (num) {
-		case 1:
-			resetclk();
-			HAL_GPIO_WritePin(B_GPIO_Port, B_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(C_GPIO_Port, C_Pin, GPIO_PIN_RESET);
-			break;
-		case 2:
-			resetclk();
-			HAL_GPIO_WritePin(C_GPIO_Port, C_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(A_GPIO_Port, A_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(D_GPIO_Port, D_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(F_GPIO_Port, F_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(G_GPIO_Port, G_Pin, GPIO_PIN_RESET);
-			break;
-		case 3:
-			resetclk();
-			HAL_GPIO_WritePin(A_GPIO_Port, A_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(B_GPIO_Port, B_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(C_GPIO_Port, C_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(D_GPIO_Port, D_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(G_GPIO_Port, G_Pin, GPIO_PIN_RESET);
-			break;
-		case 4:
-			resetclk();
-			HAL_GPIO_WritePin(A_GPIO_Port, A_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(B_GPIO_Port, B_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(C_GPIO_Port, C_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(E_GPIO_Port, E_Pin, GPIO_PIN_RESET);
-			break;
-		case 5:
-			resetclk();
-			HAL_GPIO_WritePin(B_GPIO_Port, B_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(A_GPIO_Port, A_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(D_GPIO_Port, D_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(E_GPIO_Port, E_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(G_GPIO_Port, G_Pin, GPIO_PIN_RESET);
-			break;
-		case 6:
-			resetclk();
-			HAL_GPIO_WritePin(A_GPIO_Port, A_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(B_GPIO_Port, B_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(F_GPIO_Port, F_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(D_GPIO_Port, D_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(G_GPIO_Port, G_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(E_GPIO_Port, E_Pin, GPIO_PIN_RESET);
-			break;
-		case 7:
-			resetclk();
-			HAL_GPIO_WritePin(B_GPIO_Port, B_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(D_GPIO_Port, D_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(C_GPIO_Port, C_Pin, GPIO_PIN_RESET);
-			break;
-		case 8:
-			resetclk();
-			HAL_GPIO_WritePin(A_GPIO_Port, A_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(B_GPIO_Port, B_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(F_GPIO_Port, F_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(D_GPIO_Port, D_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(G_GPIO_Port, G_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(E_GPIO_Port, E_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(C_GPIO_Port, C_Pin, GPIO_PIN_RESET);
-			break;
-		case 9:
-			resetclk();
-			HAL_GPIO_WritePin(A_GPIO_Port, A_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(B_GPIO_Port, B_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(D_GPIO_Port, D_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(G_GPIO_Port, G_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(E_GPIO_Port, E_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(C_GPIO_Port, C_Pin, GPIO_PIN_RESET);
-			break;
-		case 0:
-			resetclk();
-			HAL_GPIO_WritePin(B_GPIO_Port, B_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(F_GPIO_Port, F_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(D_GPIO_Port, D_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(G_GPIO_Port, G_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(E_GPIO_Port, E_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(C_GPIO_Port, C_Pin, GPIO_PIN_RESET);
-			break;
-	}
-}
-
+//BUTTON
 enum ButtonState { BUTTON_RELEASED, BUTTON_PRESSED, BUTTON_PRESSED_MORE_THAN_1_SECOND };
 enum ButtonState buttonState[3] = {BUTTON_RELEASED, BUTTON_RELEASED, BUTTON_RELEASED};
 enum ButtonState buttonpreState[3] = {BUTTON_RELEASED, BUTTON_RELEASED, BUTTON_RELEASED};
 
+//MODE
 static int num = 0;
 static int counter = 0;
 
+//TRAFFIC LED
+//Flag
+static int yellowFlag = 0;
+static int greenFlag = 1;
+static int redFlag = 0;
+//Time
+static int yellowTime = 20;
+static int greenTime = 30;
+static int redTime = 50;
+//Counter
+static int yellowcounter = 20;
+static int greencounter = 30;
+static int redcounter = 50;
+
+
+//7-SEGMENTS LED
+
+
+
 void increasetime() {
-	if (is_button_pressed(1)) {
-		HAL_GPIO_WritePin(GPIOA, b2_test_Pin, RESET);
-	}
 }
 
 void setTimeNum() {
-	if (is_button_pressed(2)) {
-		HAL_GPIO_WritePin(GPIOA, b2_test_Pin, SET);
-	}
-	num = 0;
 }
 
-void normalRun(int counter) {
-	if (counter >= 5) {
-	  display7SEG (10 - counter) ;
-	} else if (counter >= 0 && counter < 2) {
-	  display7SEG (1 - counter) ;
-	} else {
-	  display7SEG (4 - counter) ;
+void resetcounter() {
+	yellowcounter = yellowTime;
+	redcounter = redTime;
+	greencounter  = greenTime;
+}
+
+void checkFlag() {
+	if (greenFlag && greencounter <= 0) {
+		greenFlag = 0;
+		yellowFlag = 1;
+		redFlag = 0;
+		yellowcounter = yellowTime;
 	}
-	if( counter >= 9) {
-	  counter = 0;
-	} else {
-	  counter++;
+
+	else if (yellowFlag && yellowcounter <= 0) {
+		yellowFlag = 0;
+		redFlag = 1;
+		redcounter = redTime;
+	}
+
+	else if (redFlag && redcounter <= 0) {
+		redFlag = 0;
+		greenFlag = 1;
+		greencounter = greenTime;
 	}
 }
+
+
+void NormalRun() {
+	checkFlag();
+
+	if (greenFlag) {
+		greencounter--;
+		HAL_GPIO_WritePin(GPIOA, GREEN_LED_1_Pin, RESET);
+		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_1_Pin, SET);
+	}
+	else if (yellowFlag) {
+		yellowcounter--;
+		HAL_GPIO_WritePin(GPIOA, GREEN_LED_1_Pin, SET);
+		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_1_Pin, RESET);
+	}
+	else if (redFlag) {
+		redcounter--;
+		HAL_GPIO_WritePin(GPIOA, GREEN_LED_1_Pin, SET);
+		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_1_Pin, SET);
+	}
+}
+
 
 void Mode(int num) {
 	switch (num) {
 	case 0: //Adjust red
-		HAL_GPIO_WritePin(GPIOA, b1_led_Pin, RESET);
-		HAL_GPIO_WritePin(GPIOA, b2_led_Pin, SET);
-		HAL_GPIO_WritePin(GPIOA, b3_led_Pin, SET);
+		HAL_GPIO_WritePin(GPIOA, GREEN_LED_1_Pin, RESET);
+		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_1_Pin, SET);
+		HAL_GPIO_WritePin(GPIOA, GREEN_LED_2_Pin, RESET);
+		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_2_Pin, RESET);
 		break;
 	case 1: //Adjust amber
-		HAL_GPIO_WritePin(GPIOA, b1_led_Pin, SET);
-		HAL_GPIO_WritePin(GPIOA, b2_led_Pin, RESET);
-		HAL_GPIO_WritePin(GPIOA, b3_led_Pin, SET);
+		HAL_GPIO_WritePin(GPIOA, GREEN_LED_1_Pin, SET);
+		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_1_Pin, RESET);
+		HAL_GPIO_WritePin(GPIOA, GREEN_LED_2_Pin, RESET);
+		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_2_Pin, RESET);
 		break;
 	case 2: //Adjust green
-		HAL_GPIO_WritePin(GPIOA, b1_led_Pin, SET);
-		HAL_GPIO_WritePin(GPIOA, b2_led_Pin, SET);
-		HAL_GPIO_WritePin(GPIOA, b3_led_Pin, RESET);
+		HAL_GPIO_WritePin(GPIOA, GREEN_LED_1_Pin, SET);
+		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_1_Pin, SET);
+		HAL_GPIO_WritePin(GPIOA, GREEN_LED_2_Pin, RESET);
+		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_2_Pin, RESET);
 		break;
 	default: //Normal
+		NormalRun();
+		HAL_GPIO_WritePin(GPIOA, GREEN_LED_2_Pin, SET);
+		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_2_Pin, SET);
 		break;
 	}
 }
@@ -170,7 +131,7 @@ void fsm_for_input_processing(void) {
 
         case BUTTON_PRESSED:
             if (buttonState[0] == BUTTON_PRESSED && buttonpreState[0] == BUTTON_RELEASED) {
-                if (num < 2) num++;
+                if (num < 3) num++;
                 else num = 0;
             }
 
@@ -191,7 +152,7 @@ void fsm_for_input_processing(void) {
                 if (counter < 50) counter++;
                 else {
                     counter = 0;
-                    if (num < 2) num++;
+                    if (num < 3) num++;
                     else num = 0;
                 }
             }
