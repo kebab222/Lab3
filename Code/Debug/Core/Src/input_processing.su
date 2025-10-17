@@ -15,4 +15,4 @@ input_processing.c:513:6:updateLEDs	8	static
 input_processing.c:521:6:update7SEG	16	static
 input_processing.c:556:6:NormalRun	8	static
 input_processing.c:586:6:Mode	24	static
-input_processing.c:623:6:fsm_for_input_processing	8	static
+input_processing.c:645:6:fsm_for_input_processing	8	static

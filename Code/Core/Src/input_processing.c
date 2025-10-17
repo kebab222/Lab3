@@ -581,35 +581,57 @@ void NormalRun() {
 		seg7Delay++;
 	}
 }
-
+static int blinking = 0;
 
 void Mode(int num) {
 	int value = 0;
 	switch (num) {
 	case 0: //Adjust green
 		value = greenTimetemp/100;
-		HAL_GPIO_WritePin(GPIOA, GREEN_LED_1_Pin, RESET);
+		if(blinking >= 10) {
+			blinking = 0;
+			display7SEG4(0);
+		} else if(blinking == 0) {
+			blinking++;
+			resetclk3();
+		} else blinking++;
 		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_1_Pin, SET);
-		HAL_GPIO_WritePin(GPIOA, GREEN_LED_2_Pin, RESET);
+		HAL_GPIO_WritePin(GPIOA, GREEN_LED_1_Pin, RESET);
 		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_2_Pin, SET);
+		HAL_GPIO_WritePin(GPIOA, GREEN_LED_2_Pin, RESET);
 		display7SEG1(value/10);
 		display7SEG2(value%10);
 		break;
 	case 1: //Adjust amber
 		value = yellowTimetemp/100;
-		HAL_GPIO_WritePin(GPIOA, GREEN_LED_1_Pin, SET);
+		if(blinking >= 10) {
+			blinking = 0;
+
+			display7SEG4(1);
+		} else if(blinking == 0) {
+			blinking++;
+			resetclk3();
+		} else blinking++;
 		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_1_Pin, RESET);
-		HAL_GPIO_WritePin(GPIOA, GREEN_LED_2_Pin, SET);
+		HAL_GPIO_WritePin(GPIOA, GREEN_LED_1_Pin, SET);
 		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_2_Pin, RESET);
+		HAL_GPIO_WritePin(GPIOA, GREEN_LED_2_Pin, SET);
 		display7SEG1(value/10);
 		display7SEG2(value%10);
 		break;
 	case 2: //Adjust red
 		value = redTimetemp/100;
-		HAL_GPIO_WritePin(GPIOA, GREEN_LED_1_Pin, SET);
+		if(blinking >= 10) {
+			blinking = 0;
+			display7SEG4(2);
+		} else if(blinking == 0) {
+			blinking++;
+			resetclk3();
+		} else blinking++;
 		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_1_Pin, SET);
-		HAL_GPIO_WritePin(GPIOA, GREEN_LED_2_Pin, SET);
+		HAL_GPIO_WritePin(GPIOA, GREEN_LED_1_Pin, SET);
 		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_2_Pin, SET);
+		HAL_GPIO_WritePin(GPIOA, GREEN_LED_2_Pin, SET);
 		display7SEG1(value/10);
 		display7SEG2(value%10);
 		break;
