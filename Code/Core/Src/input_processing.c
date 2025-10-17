@@ -28,6 +28,9 @@ static int redFlag2 = 1;
 static int yellowTime = 200;
 static int greenTime = 1000;
 static int redTime = 1200;
+static int yellowTimetemp = 200;
+static int greenTimetemp = 1000;
+static int redTimetemp = 1200;
 //Counter
 static int yellowcounter1 = 200;
 static int greencounter1 = 1000;
@@ -306,7 +309,7 @@ void display7SEG3(int num) {
 			HAL_GPIO_WritePin(F2_GPIO_Port, F2_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(E2_GPIO_Port, E2_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(D2_GPIO_Port, D2_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(B2_GPIO_Port, B2_Pin, GPIO_PIN_RESET);
+			HAL_GPIO_WritePin(C2_GPIO_Port, C2_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(A2_GPIO_Port, A2_Pin, GPIO_PIN_RESET);
 			break;
 		case 7:
@@ -330,7 +333,7 @@ void display7SEG3(int num) {
 			HAL_GPIO_WritePin(G2_GPIO_Port, G2_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(B2_GPIO_Port, B2_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(C2_GPIO_Port, C2_Pin, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(E2_GPIO_Port, E2_Pin, GPIO_PIN_RESET);
+			HAL_GPIO_WritePin(F2_GPIO_Port, F2_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(D2_GPIO_Port, D2_Pin, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(A2_GPIO_Port, A2_Pin, GPIO_PIN_RESET);
 			break;
@@ -423,19 +426,47 @@ void display7SEG4(int num) {
 
 
 void increasetime() {
+	if(num == 0) {
+		greenTimetemp+=100;
+		redTimetemp+=100;
+	}
+	else if (num == 1) {
+		yellowTimetemp+=100;
+		redTimetemp+=100;
+	}
+	else if (num == 2) {
+		greenTimetemp+=100;
+		redTimetemp+=100;
+	}
 }
 
-void setTimeNum() {
+void decreasetime() {
+	if(num == 0) {
+		greenTimetemp-=100;
+		redTimetemp-=100;
+	}
+	else if (num == 1) {
+		yellowTimetemp-=100;
+		redTimetemp-=100;
+	}
+	else if (num == 2) {
+		greenTimetemp-=100;
+		redTimetemp-=100;
+	}
+}
+
+void setTimenum() {
+	greenTime = greenTimetemp;
+	yellowTime = yellowTimetemp;
+	redTime = redTimetemp;
 }
 
 
-void resetcounter1() {
+
+void resetcounter() {
 	yellowcounter1 = yellowTime;
 	redcounter1 = redTime;
 	greencounter1  = greenTime;
-}
-
-void resetcounter2() {
 	yellowcounter2 = yellowTime;
 	redcounter2 = redTime;
 	greencounter2  = greenTime;
@@ -543,7 +574,7 @@ void NormalRun() {
 		}
 	}
 	updateLEDs();
-	if(seg7Delay > 100) {
+	if(seg7Delay >= 100) {
 		seg7Delay = 0;
 		update7SEG();
 	} else {
@@ -556,7 +587,7 @@ void Mode(int num) {
 	int value = 0;
 	switch (num) {
 	case 0: //Adjust green
-		value = greenTime/100;
+		value = greenTimetemp/100;
 		HAL_GPIO_WritePin(GPIOA, GREEN_LED_1_Pin, RESET);
 		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_1_Pin, SET);
 		HAL_GPIO_WritePin(GPIOA, GREEN_LED_2_Pin, RESET);
@@ -565,16 +596,22 @@ void Mode(int num) {
 		display7SEG2(value%10);
 		break;
 	case 1: //Adjust amber
+		value = yellowTimetemp/100;
 		HAL_GPIO_WritePin(GPIOA, GREEN_LED_1_Pin, SET);
 		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_1_Pin, RESET);
 		HAL_GPIO_WritePin(GPIOA, GREEN_LED_2_Pin, SET);
 		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_2_Pin, RESET);
+		display7SEG1(value/10);
+		display7SEG2(value%10);
 		break;
 	case 2: //Adjust red
+		value = redTimetemp/100;
 		HAL_GPIO_WritePin(GPIOA, GREEN_LED_1_Pin, SET);
 		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_1_Pin, SET);
 		HAL_GPIO_WritePin(GPIOA, GREEN_LED_2_Pin, SET);
 		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_2_Pin, SET);
+		display7SEG1(value/10);
+		display7SEG2(value%10);
 		break;
 	default: //Normal
 		NormalRun();
@@ -585,6 +622,40 @@ void Mode(int num) {
 
 void fsm_for_input_processing(void) {
 	Mode(num);
+
+    // ================= BUTTON 2 =================
+    switch (buttonState[2]) {
+        case BUTTON_RELEASED:
+            if (is_button_pressed(2)) {
+                buttonState[2] = BUTTON_PRESSED;
+            }
+            buttonpreState[2] = BUTTON_RELEASED;
+            break;
+
+        case BUTTON_PRESSED:
+            if (buttonState[2] == BUTTON_PRESSED && buttonpreState[2] == BUTTON_RELEASED) {
+                // TODO: set timer
+            	setTimenum();
+            	resetcounter();
+            }
+
+            if (!is_button_pressed(2)) {
+                buttonState[2] = BUTTON_RELEASED;
+            } else if (is_button_pressed_1s(2)) {
+                buttonState[2] = BUTTON_PRESSED_MORE_THAN_1_SECOND;
+            }
+
+            buttonpreState[2] = BUTTON_PRESSED;
+            break;
+
+        case BUTTON_PRESSED_MORE_THAN_1_SECOND:
+            if (!is_button_pressed(2)) {
+                buttonState[2] = BUTTON_RELEASED;
+                counter = 0;
+            }
+            break;
+    }
+
     // ================= BUTTON 0 =================
     switch (buttonState[0]) {
         case BUTTON_RELEASED:
@@ -596,8 +667,15 @@ void fsm_for_input_processing(void) {
 
         case BUTTON_PRESSED:
             if (buttonState[0] == BUTTON_PRESSED && buttonpreState[0] == BUTTON_RELEASED) {
+            	if(num == 3) resetcounter();
                 if (num < 3) num++;
-                else num = 0;
+                else {
+                	num = 0;
+					greenTimetemp = greenTime;
+					yellowTimetemp = yellowTime;
+					redTimetemp = redTime;
+
+                }
             }
 
             if (!is_button_pressed(0)) {
@@ -617,8 +695,14 @@ void fsm_for_input_processing(void) {
                 if (counter < 50) counter++;
                 else {
                     counter = 0;
+                    if (num == 3) resetcounter();
                     if (num < 3) num++;
-                    else num = 0;
+                    else {
+        				greenTimetemp = greenTime;
+        				yellowTimetemp = yellowTime;
+        				redTimetemp = redTime;
+                    	num = 0;
+                    }
                 }
             }
             break;
@@ -635,8 +719,7 @@ void fsm_for_input_processing(void) {
 
         case BUTTON_PRESSED:
             if (buttonState[1] == BUTTON_PRESSED && buttonpreState[1] == BUTTON_RELEASED) {
-                increasetime(); // TODO
-
+                if (num<3) increasetime();
             }
 
             if (!is_button_pressed(1)) {
@@ -653,41 +736,15 @@ void fsm_for_input_processing(void) {
                 buttonState[1] = BUTTON_RELEASED;
                 counter = 0;
             }
-            // TODO: decrease timer every 1s
+            else {
+				if (counter < 50) counter++;
+				else {
+					counter = 0;
+					decreasetime();
+				}
+			}
             break;
     }
 
-    // ================= BUTTON 2 =================
-    switch (buttonState[2]) {
-        case BUTTON_RELEASED:
-            if (is_button_pressed(2)) {
-                buttonState[2] = BUTTON_PRESSED;
-            }
-            buttonpreState[2] = BUTTON_RELEASED;
-            break;
-
-        case BUTTON_PRESSED:
-            if (buttonState[2] == BUTTON_PRESSED && buttonpreState[2] == BUTTON_RELEASED) {
-                // TODO: set timer
-            	setTimeNum();
-            }
-
-            if (!is_button_pressed(2)) {
-                buttonState[2] = BUTTON_RELEASED;
-            } else if (is_button_pressed_1s(2)) {
-                buttonState[2] = BUTTON_PRESSED_MORE_THAN_1_SECOND;
-            }
-
-            buttonpreState[2] = BUTTON_PRESSED;
-            break;
-
-        case BUTTON_PRESSED_MORE_THAN_1_SECOND:
-            if (!is_button_pressed(2)) {
-                buttonState[2] = BUTTON_RELEASED;
-                counter = 0;
-            }
-            // TODO: set timer continuously while holding
-            break;
-    }
 }
 
