@@ -553,12 +553,16 @@ void NormalRun() {
 
 
 void Mode(int num) {
+	int value = 0;
 	switch (num) {
 	case 0: //Adjust green
+		value = greenTime/100;
 		HAL_GPIO_WritePin(GPIOA, GREEN_LED_1_Pin, RESET);
 		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_1_Pin, SET);
 		HAL_GPIO_WritePin(GPIOA, GREEN_LED_2_Pin, RESET);
 		HAL_GPIO_WritePin(GPIOA, YELLOW_LED_2_Pin, SET);
+		display7SEG1(value/10);
+		display7SEG2(value%10);
 		break;
 	case 1: //Adjust amber
 		HAL_GPIO_WritePin(GPIOA, GREEN_LED_1_Pin, SET);
